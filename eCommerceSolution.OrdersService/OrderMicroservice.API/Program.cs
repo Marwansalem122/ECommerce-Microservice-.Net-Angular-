@@ -1,7 +1,9 @@
-using eCommerce.OrdersMicroservice.BusinessLogicLayer.HttpClients;
 using eCommerce.OrdersMicroservice.API.Middleware;
 using eCommerce.OrdersMicroservice.BusinessLogicLayer;
+using eCommerce.OrdersMicroservice.BusinessLogicLayer.HttpClients;
+using eCommerce.OrdersMicroservice.BusinessLogicLayer.Policies;
 using eCommerce.OrdersMicroservice.DataAccessLayer;
+using Polly;
 
 namespace OrderMicroservice.API
 {
@@ -32,15 +34,31 @@ namespace OrderMicroservice.API
                 });
             });
 
+            builder.Services.AddTransient<IUsersMicroservicePolicies, UsersMicroservicePolicies>();
+            builder.Services.AddTransient<IProductsMicroservicePolicies, ProductsMicroservicePolicies>();
+
+
             builder.Services.AddHttpClient<UsersMicroserviceClient>(client =>
             {
-                client.BaseAddress = new Uri($"http://{builder.Configuration["UsersMicroserviceName"]}:{builder.Configuration["UsersMicroservicePort"]}");
-            });
+                client.BaseAddress =
+                new Uri($"http://{builder
+                .Configuration["UsersMicroserviceName"]}:{builder
+                .Configuration["UsersMicroservicePort"]}");
+            })
+  .AddPolicyHandler((serviceProvider, _) =>
+   serviceProvider.GetRequiredService<IUsersMicroservicePolicies>().GetCombinedPolicy());
+
             builder.Services.AddHttpClient<ProductsMicroserviceClient>(client =>
             {
-                client.BaseAddress = new Uri($"http://{builder.Configuration["ProductsMicroserviceName"]}:{builder.Configuration["ProductsMicroservicePort"]}");
-            });
-
+                client.BaseAddress =
+                new Uri($"http://{builder
+                .Configuration["ProductsMicroserviceName"]}:{builder
+                .Configuration["ProductsMicroservicePort"]}");
+            })
+  .AddPolicyHandler((serviceProvider, _) =>
+   serviceProvider.GetRequiredService<IProductsMicroservicePolicies>().GetFallbackPolicy())
+  .AddPolicyHandler((serviceProvider, _) =>
+   serviceProvider.GetRequiredService<IProductsMicroservicePolicies>().GetBulkheadIsolationPolicy());
 
             var app = builder.Build();
 

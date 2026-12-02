@@ -5,7 +5,17 @@
     "version": "1.0"
   },
   "paths": {
-    "/": {
+    "/api/products": {
+      "get": {
+        "tags": [
+          "ProductMicroService.API"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
       "post": {
         "tags": [
           "ProductMicroService.API"
@@ -25,98 +35,10 @@
             "description": "OK"
           }
         }
-      }
-    },
-    "/api/products": {
-      "get": {
-        "tags": [
-          "Products"
-        ],
-        "operationId": "GetProducts",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/products/search": {
-      "get": {
-        "tags": [
-          "Products"
-        ],
-        "parameters": [
-          {
-            "name": "category",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "minPrice",
-            "in": "query",
-            "schema": {
-              "type": "number",
-              "format": "double"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/products/{productID}": {
-      "get": {
-        "tags": [
-          "Products"
-        ],
-        "operationId": "GetProductById",
-        "parameters": [
-          {
-            "name": "productID",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProductResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        }
       },
       "put": {
         "tags": [
-          "Products"
-        ],
-        "operationId": "UpdateProduct",
-        "parameters": [
-          {
-            "name": "productID",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
+          "ProductMicroService.API"
         ],
         "requestBody": {
           "content": {
@@ -130,31 +52,19 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProductResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request"
-          },
-          "404": {
-            "description": "Not Found"
+            "description": "OK"
           }
         }
-      },
-      "delete": {
+      }
+    },
+    "/api/products/search/product-id/{ProductID}": {
+      "get": {
         "tags": [
-          "Products"
+          "ProductMicroService.API"
         ],
-        "operationId": "DeleteProduct",
         "parameters": [
           {
-            "name": "productID",
+            "name": "ProductID",
             "in": "path",
             "required": true,
             "schema": {
@@ -164,11 +74,53 @@
           }
         ],
         "responses": {
-          "204": {
-            "description": "No Content"
-          },
-          "404": {
-            "description": "Not Found"
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/products/search/{SearchString}": {
+      "get": {
+        "tags": [
+          "ProductMicroService.API"
+        ],
+        "parameters": [
+          {
+            "name": "SearchString",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/products/{ProductID}": {
+      "delete": {
+        "tags": [
+          "ProductMicroService.API"
+        ],
+        "parameters": [
+          {
+            "name": "ProductID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         }
       }
@@ -189,33 +141,6 @@
       "ProductAddRequest": {
         "type": "object",
         "properties": {
-          "productName": {
-            "type": "string",
-            "nullable": true
-          },
-          "category": {
-            "$ref": "#/components/schemas/CategoryOptions"
-          },
-          "unitPrice": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
-          },
-          "quantityInStock": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "ProductResponse": {
-        "type": "object",
-        "properties": {
-          "productID": {
-            "type": "string",
-            "format": "uuid"
-          },
           "productName": {
             "type": "string",
             "nullable": true
@@ -268,9 +193,6 @@
   "tags": [
     {
       "name": "ProductMicroService.API"
-    },
-    {
-      "name": "Products"
     }
   ]
 }

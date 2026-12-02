@@ -1,5 +1,4 @@
 ﻿
-using AutoMapper;
 using eCommerce.OrdersMicroservice.BusinessLogicLayer.Mappers;
 using eCommerce.OrdersMicroservice.BusinessLogicLayer.ServiceContracts;
 using eCommerce.OrdersMicroservice.BusinessLogicLayer.Services;
@@ -17,6 +16,10 @@ namespace eCommerce.OrdersMicroservice.BusinessLogicLayer
             services.AddAutoMapper(_ => { }, typeof(OrderAddRequestToOrderMappingProfile).Assembly);
             services.AddValidatorsFromAssemblyContaining<OrderAddRequestValidator>();
             services.AddScoped<IOrdersService, OrdersService>();
+            services.AddStackExchangeRedisCache(options =>
+            {
+                options.Configuration = $"{configuration["REDIS_HOST"]}:{configuration["REDIS_PORT"]}";
+            });
             return services;
         }
     }

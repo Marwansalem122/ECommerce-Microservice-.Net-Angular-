@@ -58,7 +58,7 @@
           "dependencies": {
             "AutoMapper": {
               "target": "Package",
-              "version": "[16.3.0, )"
+              "version": "[17.0.0, )"
             },
             "FluentValidation": {
               "target": "Package",
@@ -68,9 +68,17 @@
               "target": "Package",
               "version": "[12.2.0, )"
             },
+            "Microsoft.Extensions.Caching.StackExchangeRedis": {
+              "target": "Package",
+              "version": "[11.0.0, )"
+            },
             "Microsoft.Extensions.DependencyInjection.Abstractions": {
               "target": "Package",
-              "version": "[11.0.0-rc.3.26522.148, )"
+              "version": "[11.0.0, )"
+            },
+            "Polly": {
+              "target": "Package",
+              "version": "[8.9.1, )"
             }
           },
           "imports": [
@@ -804,7 +812,7 @@
           "dependencies": {
             "AutoMapper": {
               "target": "Package",
-              "version": "[16.3.0, )"
+              "version": "[17.0.0, )"
             },
             "FluentValidation": {
               "target": "Package",
@@ -814,13 +822,17 @@
               "target": "Package",
               "version": "[12.2.0, )"
             },
+            "Microsoft.Extensions.Http.Polly": {
+              "target": "Package",
+              "version": "[11.0.0, )"
+            },
             "Microsoft.VisualStudio.Azure.Containers.Tools.Targets": {
               "target": "Package",
               "version": "[1.24.2-preview.1, )"
             },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
-              "version": "[10.3.1, )"
+              "version": "[11.0.1, )"
             }
           },
           "imports": [

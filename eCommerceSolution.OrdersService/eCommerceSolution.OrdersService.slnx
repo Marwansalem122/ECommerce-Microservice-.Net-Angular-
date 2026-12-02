@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="ApiGatway/ApiGatway.csproj" Id="a3dafac4-7455-4aa2-aeea-c4ae081e6cba" />
   <Project Path="BusinessLogicLayer/BusinessLogicLayer.csproj" />
   <Project Path="DataAccessLayer/DataAccessLayer.csproj" />
   <Project Path="docker-compose.dcproj">
